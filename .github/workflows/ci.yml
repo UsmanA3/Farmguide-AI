@@ -34,3 +34,7 @@ jobs:
       - name: Check Python syntax
         run: |
           python -m compileall -q app.py src tests
+      # Run automated unit tests.
+      - name: Run unit tests
+        run: |
+          python -m unittest discover -s tests -v

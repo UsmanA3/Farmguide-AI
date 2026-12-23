@@ -40,27 +40,37 @@ Note: Recommendations and answers will be based on the agricultural information 
 
 4. Technology Stack
 
-Component| Technology
-Programming Language| Python
-User Interface| Gradio
-AI Language Model| MiniCPM5-2B
-Model Framework| Hugging Face Transformers
-Deep Learning Framework| PyTorch
-Testing| Pytest
-Version Control| Git and GitHub
-Automation / CI| GitHub Actions
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| User Interface | Gradio |
+| AI Language Model | MiniCPM5-2B |
+| Model Format | GGUF (Q4_K_M) |
+| Model Inference Engine | llama.cpp |
+| Model Communication | Python HTTP connector |
+| Testing | Python unittest |
+| Version Control | Git and GitHub |
+| Automation / CI | GitHub Actions |
 
-The final dependencies and implementation details may be updated as the development teams complete their integration.
-
+The current AI/ML implementation uses llama.cpp to run the MiniCPM5-2B GGUF model locally. Other dependencies may support additional project components as development continues.
 5. AI Model Information
 
 Selected Model: MiniCPM5-2B
 
-The project uses MiniCPM5-2B as its selected language model for processing agricultural questions and generating relevant responses.
+Model Repository:
+https://huggingface.co/openbmb/MiniCPM5-2B-GGUF
 
-The model's implementation, configuration, and integration will be handled by the AI/ML Engineering team.
+Selected Model File: MiniCPM5-2B-Q4_K_M.gguf
 
-Model repository and licensing information should be documented in the project documentation before deployment.
+The model is run locally using llama.cpp. A Python connector sends agricultural questions to the model server and receives generated responses.
+
+The Gradio interface allows users to interact with the model through a browser.
+
+The current implementation supports general agricultural question answering. Crop recommendations and planting calendar features require further development and verified agricultural data.
+
+For implementation details, installation instructions, testing results, and limitations, see:
+
+docs/AI_ML_INTEGRATION.md
 
 6. Project Repository Structure
 
@@ -127,31 +137,6 @@ Full Name| Registration Number| GitHub Username| Assigned Role
 Ahmad Dauda Idris| 00828| "@AhmadID828" (https://github.com/AhmadID828)| Subteam Lead, QA Engineer / Code Reviewer
 Usman Aminu Muhammad| 00839| "@UsmanA3" (https://github.com/UsmanA3)| Repository Manager, QA Engineer / Code Reviewer
 
-8. Installation and Setup
-
-The following are preliminary setup instructions. The final installation procedure will depend on the completed model and application integration.
-
-Prerequisites
-
-- Python installed.
-- Git installed.
-- Internet connection for downloading required dependencies and model files.
-
-Clone the Repository
-
-git clone <https://github.com/UsmanA3/Farmguide-AI>
-cd Farmguide-AI
-
-Install Dependencies
-
-pip install -r requirements.txt
-
-Run the Application
-
-python app.py
-
-The application launch instructions will be finalized when the Gradio interface and backend integration are completed.
-
 9. Contribution Guidelines
 
 Contributions are managed through GitHub to ensure that development work is organized and traceable.
@@ -170,7 +155,76 @@ Branch Naming Examples
 
 feature/farming-assistant
 feature/crop-recommendation
-feature/planting-calendar
+feature/planting
+## 8. Installation and Setup
+
+### Prerequisites
+
+- Windows computer.
+- Python 3.14 or a compatible Python version.
+- Git.
+- llama.cpp.
+- MiniCPM5-2B GGUF model file.
+
+### Step 1: Clone the Repository
+
+```powershell
+git clone https://github.com/UsmanA3/Farmguide-AI
+cd Farmguide-AI
+```
+
+### Step 2: Install llama.cpp
+
+```powershell
+winget install llama.cpp
+```
+
+Confirm installation:
+
+```powershell
+llama-cli --version
+```
+
+### Step 3: Download the Model
+
+Download `MiniCPM5-2B-Q4_K_M.gguf` from:
+
+https://huggingface.co/openbmb/MiniCPM5-2B-GGUF
+
+Keep the model file outside the project repository.
+
+### Step 4: Create a Python Environment
+
+```powershell
+py -3.14 -m venv .venv
+```
+
+Install Gradio:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install gradio
+```
+
+### Step 5: Start the Model Server
+
+```powershell
+llama-server -m "C:\Farmguide-Models\MiniCPM5-2B-Q4_K_M.gguf" -c 2048 -t 4 --host 127.0.0.1 --port 8080
+```
+
+### Step 6: Start the Gradio Application
+
+Open another PowerShell window in the project directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.gradio_app
+```
+
+Open the application in your browser:
+
+http://127.0.0.1:7861
+
+For additional implementation and testing details, see `docs/AI_ML_INTEGRATION.md`.
+-calendar
 fix/input-validation
 test/application-tests
 docs/update-readme
