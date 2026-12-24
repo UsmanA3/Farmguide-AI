@@ -1,4 +1,5 @@
-﻿import json
+﻿
+import json
 import urllib.request
 import urllib.error
 
@@ -18,7 +19,7 @@ If you are uncertain, say so clearly.
 
 
 def ask_model(question, max_tokens=300):
-    if not question or not question.strip():
+    if not isinstance(question, str) or not question.strip():
         raise ValueError("Please enter a question.")
 
     payload = {
@@ -40,18 +41,65 @@ def ask_model(question, max_tokens=300):
 
     try:
         with urllib.request.urlopen(request, timeout=180) as response:
-            result = json.loads(response.read().decode("utf-8"))
+            response_data = response.read().decode("utf-8")
 
-        return result["choices"][0]["message"]["content"]
+        try:
+            result = json.loads(response_data)
+        except json.JSONDecodeError:
+            raise RuntimeError(
+                "The model server returned an invalid JSON response."
+            )
+
+        if not isinstance(result, dict):
+            raise RuntimeError(
+                "The model server returned an invalid response structure."
+            )
+
+        choices = result.get("choices")
+
+        if not isinstance(choices, list) or len(choices) == 0:
+            raise RuntimeError(
+                "The model server returned no response choices."
+            )
+
+        first_choice = choices[0]
+
+        if not isinstance(first_choice, dict):
+            raise RuntimeError(
+                "The model server response is missing required fields."
+            )
+
+        message = first_choice.get("message")
+
+        if not isinstance(message, dict):
+            raise RuntimeError(
+                "The model server response is missing required fields."
+            )
+
+        content = message.get("content")
+
+        if not isinstance(content, str) or not content.strip():
+            raise RuntimeError(
+                "The model server returned an empty or invalid answer."
+            )
+
+        return content.strip()
 
     except urllib.error.HTTPError as error:
-        details = error.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Model API error: {error.code}: {details}")
-
-    except urllib.error.URLError as error:
         raise RuntimeError(
-            f"Cannot connect to MiniCPM5-2B. Is llama-server running? {error}"
-        )
+            f"The model server returned an HTTP error (status {error.code})."
+        ) from None
+
+    except urllib.error.URLError:
+        raise RuntimeError(
+            "Could not connect to the model server. "
+            "Please make sure it is running."
+        ) from None
+
+    except UnicodeDecodeError:
+        raise RuntimeError(
+            "The model server returned an unreadable response."
+        ) from None
 
 
 if __name__ == "__main__":
@@ -63,5 +111,5 @@ if __name__ == "__main__":
         answer = ask_model(question)
         print("MiniCPM5-2B Response:\n")
         print(answer)
-    except (RuntimeError, ValueError, KeyError) as error:
+    except (RuntimeError, ValueError) as error:
         print(f"Error: {error}")

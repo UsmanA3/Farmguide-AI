@@ -1,4 +1,5 @@
-﻿import gradio as gr
+﻿
+import gradio as gr
 from src.model_connector import ask_model
 
 
@@ -9,8 +10,12 @@ def respond(message, history):
     try:
         return ask_model(message, max_tokens=400)
 
-    except (RuntimeError, ValueError) as error:
-        return f"Sorry, I could not process your question.\n\nDetails: {error}"
+    except (RuntimeError, ValueError):
+        return (
+            "Sorry, I could not process your question right now. "
+            "Please try again later. If the problem continues, "
+            "contact the project support team."
+        )
 
 
 demo = gr.ChatInterface(
