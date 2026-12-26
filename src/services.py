@@ -1,24 +1,34 @@
-"""Placeholder service layer used by the Gradio frontend.
+"""Service layer used by the Gradio frontend.
 
-The Backend and AI/ML teams should replace the bodies of these three
-functions (keep names, arguments and string return values) when the
-real model and data lookup are ready. The frontend needs no other change.
+Calls the backend and turns each result into text for the screen.
 """
+
+from src.backend import ask, get_calendar, recommend_crop, recommend_fertilizer
+
+
+def to_text(result: dict) -> str:
+    """Join the answer, warning and source into one message."""
+    parts = [result["answer"]]
+    if result["warning"]:
+        parts.append(f"**Please note:** {result['warning']}")
+    if result["source"]:
+        parts.append(f"**Source:** {result['source']}")
+    return "\n\n".join(parts)
 
 
 def get_answer(question: str) -> str:
     """Answer a general agricultural question."""
-    return f"[Placeholder answer] You asked: {question}"
+    return to_text(ask(question))
 
 
 def get_crop_fertilizer_advice(state: str, crop: str, soil: str) -> str:
-    """Return crop suitability and fertilizer guidance."""
-    return (
-        f"[Placeholder advice] State: {state}, crop: {crop or 'not chosen'}, "
-        f"soil: {soil}."
-    )
+    """With a crop: fertilizer guidance. Without one: crop recommendations."""
+    soil = "" if soil == "Not sure" else soil
+    if crop:
+        return to_text(recommend_fertilizer(crop, state, soil))
+    return to_text(recommend_crop(state, soil))
 
 
 def get_planting_schedule(state: str, crop: str) -> str:
     """Return planting period and farming activity schedule."""
-    return f"[Placeholder schedule] Planting guidance for {crop} in {state}."
+    return to_text(get_calendar(crop, state))

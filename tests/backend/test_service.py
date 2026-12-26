@@ -1,16 +1,84 @@
-from src.backend import ask
+import pytest
+
+from src import services
+from src.backend import ask, get_calendar, recommend_crop, recommend_fertilizer, service
 
 FIELDS = {"status", "answer", "warning", "source"}
+GUIDE = [
+    {
+        "crop": "Maize",
+        "other_names": ["corn"],
+        "planting_window": {"Sudan savanna": "First to second week of July"},
+        "harvest_window": "80 to 110 days after planting",
+        "soil": "480 to 880 mm of rain",
+        "season": "Rainy season",
+        "fertilizer": "Two doses of NPK and urea",
+        "pests": "Fall armyworm",
+        "safety_note": "Pesticides can harm people.",
+        "source": "IITA maize guide",
+        "source_url": "https://example.com/maize",
+    }
+]
 
 
-def test_result_has_the_agreed_fields():
-    result = ask("What is eating my maize leaves?")
+@pytest.fixture(autouse=True)
+def sample_guide(monkeypatch):
+    """Use the sample guide and no AI model, so tests are fast and repeatable."""
+    monkeypatch.setattr(service, "_guide", lambda: GUIDE)
+    monkeypatch.setattr(service, "explain", lambda question, facts: None)
+
+
+def test_answer_has_the_agreed_fields_and_a_source():
+    result = ask("When should I plant maize?")
     assert set(result) == FIELDS
     assert result["status"] == "ok"
+    assert "second week of July" in result["answer"]
+    assert "IITA maize guide" in result["source"]
 
 
-def test_empty_question_is_invalid_input():
-    result = ask("   ")
+def test_model_explanation_is_added_above_the_facts(monkeypatch):
+    monkeypatch.setattr(service, "explain", lambda question, facts: "Plant in July.")
+    answer = ask("When should I plant maize?")["answer"]
+    assert answer.startswith("Plant in July.")
+    assert "second week of July" in answer
+
+
+def test_pest_answers_include_the_safety_note():
+    assert "harm people" in ask("Which pests attack maize?")["warning"]
+
+
+@pytest.mark.parametrize("result_of, status", [
+    (lambda: ask("   "), "invalid_input"),  # AT-02
+    (lambda: recommend_crop(""), "invalid_input"),  # AT-04
+    (lambda: recommend_fertilizer("Maize", "Kano"), "ok"),  # AT-05
+    (lambda: ask("How do I grow cocoa in Kano?"), "no_result"),  # AT-06
+    (lambda: ask("Can I plant cowpea between my maize?"), "no_result"),
+    (lambda: recommend_fertilizer("Rice", "Kano"), "no_result"),
+    (lambda: get_calendar("Maize", "Kano"), "ok"),  # AT-07
+    (lambda: get_calendar("Maize", "Lagos"), "no_result"),
+    (lambda: get_calendar("", "Kano"), "invalid_input"),
+    (lambda: ask("How much paraquat should I mix?"), "refused"),  # AT-08
+    (lambda: recommend_crop("Kano", "Sandy", "Rainy season"), "ok"),
+    (lambda: recommend_crop("Kano", season="Dry season"), "no_result"),
+])
+def test_status(result_of, status):
+    result = result_of()
     assert set(result) == FIELDS
-    assert result["status"] == "invalid_input"
-    assert result["source"] is None
+    assert result["status"] == status
+
+
+def test_a_crash_becomes_a_friendly_error(monkeypatch):  # AT-09
+    def broken():
+        raise RuntimeError("disk problem")
+
+    monkeypatch.setattr(service, "_guide", broken)
+    result = ask("When should I plant maize?")
+    assert result["status"] == "error"
+    assert "disk problem" not in result["answer"]
+
+
+def test_services_return_text_for_the_interface():
+    assert "July" in services.get_answer("When should I plant maize?")
+    assert "NPK" in services.get_crop_fertilizer_advice("Kano", "Maize", "Not sure")
+    assert "Maize" in services.get_crop_fertilizer_advice("Kano", "", "Not sure")
+    assert "July" in services.get_planting_schedule("Kano", "Maize")
