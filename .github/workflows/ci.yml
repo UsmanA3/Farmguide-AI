@@ -1,3 +1,4 @@
+
 name: Farmguide-AI CI
 
 # Run the workflow when code is pushed or a pull request is opened.
@@ -5,9 +6,11 @@ on:
   push:
     branches:
       - main
+      - dev
   pull_request:
     branches:
       - main
+      - dev
   workflow_dispatch:
 
 # Allow the workflow to read repository contents.
@@ -34,3 +37,9 @@ jobs:
       - name: Check Python syntax
         run: |
           python -m compileall -q app.py src tests
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+
+      - name: Run unit tests
+        run: python -m pytest -v
