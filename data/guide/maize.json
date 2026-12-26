@@ -1,0 +1,21 @@
+
+{
+  "crop": "Maize",
+  "other_names": ["corn"],
+  "planting_window": {
+    "Sudan savanna": "Plant as soon as the rains are established, preferably straight after a good rain. First to second week of July.",
+    "Northern Guinea savanna": "Plant as soon as the rains are established, preferably straight after a good rain. Last week of June to first week of July.",
+    "Southern Guinea savanna": "Plant as soon as the rains are established, preferably straight after a good rain. Mid-May to second week of June."
+  },
+  "harvest_window": "Fresh maize: when the silk turns brown, 50 to 70 days after planting. Dry grain: 80 to 110 days after planting depending on the variety. Grain for storage should be dried to 10 to 12% moisture.",
+  "soil": "Needs 480 to 880 mm of well-distributed rain. Moisture stress at flowering can cut yield by 30 to 35%. Best in areas where the warmest month averages 21 to 27 °C. Savanna soils are low in nitrogen, phosphorus and potassium, and yields can fall below 1 t/ha without fertilizer. Soil type and pH: not stated in source.",
+  "season": "Rainy season, planted from mid-May to July depending on zone.",
+  "spacing_seed_rate": "Ridges 75 cm apart; plant spacing 75 × 50 cm with 2 plants per stand. Seed rate 15 to 20 kg per hectare: sow 3 seeds per hole and thin to 2 plants 1 to 2 weeks after germination.",
+  "fertilizer": "Per hectare: 100 kg N, 50 kg single super phosphate and 50 kg muriate of potash, in two doses. Dose 1 (50:50:50) at planting or within the first week, about 6 bags of NPK 15-15-15. Dose 2 (50 kg N, about 2 bags of urea) 4 to 5 weeks after planting in the Guinea savannas, or 3 to 4 weeks for extra-early varieties in the Sudan savanna. Bury the fertilizer; do not leave it on the soil surface.",
+  "pests": "Fall armyworm is the most important pest. Striga is a parasitic weed that causes 30 to 60% of grain yield losses; manage it with tolerant varieties, rotation with soybean and recommended fertilizer practices. Stem borers and grasshoppers occur occasionally. Storage pests include grain weevils. Consult an agricultural extension officer for appropriate pest management.",
+  "yield": "Average 2,500 to 3,500 kg per hectare with recommended fertilizer, varieties and practices.",
+  "safety_note": "Pesticides and herbicides can harm people and animals. Confirm the product and dose with a local extension officer before use.",
+  "source": "Kamara, A.Y., Kamai, N., Omoigui, L.O., Togola, A., Ekeleme, F. and Onyibe, J.E. (2020). Guide to Maize Production in Northern Nigeria. IITA, Ibadan. 18 pp.",
+  "source_url": "https://www.iita.org/wp-content/uploads/2020/07/Guide-to-Maize-Production-in-Northern-Nigeria.pdf",
+  "source_page": "Climate and rainfall pp. 1-3; Striga p. 4; fall armyworm pp. 5-6; planting date p. 7; spacing, seed rate and fertilizer pp. 10-11; harvest p. 14; yield p. 15."
+}
