@@ -1,3 +1,4 @@
+
 name: Farmguide-AI CI
 
 # Run the workflow when code is pushed or a pull request is opened.
@@ -5,9 +6,11 @@ on:
   push:
     branches:
       - main
+      - dev
   pull_request:
     branches:
       - main
+      - dev
   workflow_dispatch:
 
 # Allow the workflow to read repository contents.
