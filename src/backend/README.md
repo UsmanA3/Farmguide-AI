@@ -1,6 +1,16 @@
 # Backend contract
 
-Every backend function returns a dictionary with these fields:
+| Function | Used by |
+|---|---|
+| `ask(question)` | Ask tab |
+| `recommend_crop(state, soil_type, season)` | Crop & Fertilizer tab |
+| `recommend_fertilizer(crop, state, soil, stage)` | Crop & Fertilizer tab |
+| `get_calendar(crop, state)` | Planting Calendar tab |
+
+`soil_type`, `season`, `soil` and `stage` are optional.
+`src/services.py` turns these results into text for the interface.
+
+Every function returns a dictionary with these fields:
 
 | Field | Type | Meaning |
 |---|---|---|
