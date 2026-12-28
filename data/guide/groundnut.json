@@ -1,0 +1,42 @@
+{
+  "crop": "Groundnut",
+  "zones": ["Sudan savanna", "Northern Guinea savanna", "Southern Guinea savanna"],
+  "planting_window": [
+    {"zone": "Sudan savanna", "window": "Towards the end of June, once the rains are well established"},
+    {"zone": "Northern and Southern Guinea savanna", "window": "Sometimes much earlier than the Sudan savanna; no fixed dates given"},
+    {"zone": "Dry season (irrigated)", "window": "15 January to 10 February, or mid-October at the end of the rainy season"}
+  ],
+  "planting_rule": "Sow when the rain is well established and there is adequate, consistent soil moisture for germination. The handbook says a standard date is hard to give because the weather fluctuates.",
+  "harvest_window": "Improved varieties in the handbook mature in about 80 to 120 days (extra-early 80 to 85 days, medium 115 to 120 days). Harvest when most pods are mature: the inside of the shells has darkened, the seed coat is thin and tight on the kernel, and 70 to 80% of pods are plump and show the variety's true colour. Do not delay, since mature pods sprout and aflatoxin risk rises. Dry pods to 8 to 10% moisture before storage.",
+  "soil": "Well-drained sandy, loamy or sandy-loam soil. Liming is needed only if the soil pH is below 5.8. Do not grow groundnut on the same field for more than two years. Rotation with cereals is ideal.",
+  "season": "Rainy season (sown from about late June in the Sudan savanna); dry-season production is possible with irrigation and early-maturing varieties.",
+  "spacing_seed_rate": "Bunch varieties: 75 x 20 cm, 75 x 10 cm or 50 x 20 cm. Semi-spreading and spreading varieties: 75 x 20 cm or 75 x 25 cm. Sow 2 seeds per hole at 5 cm depth; no thinning. Seed rate depends on variety, seed size and germination rate; the handbook gives no kg/ha figure.",
+  "fertilizer": "Groundnut responds better to residual fertility than to direct fertilizer, and a soil test is the best guide. If no soil test is available, the general recommendation is 1 bag of NPK 15:15:15 and 2 bags of single super phosphate (SSP) per hectare; muriate of potash can be added if available. After a well-fertilized cereal crop, 2 bags of SSP per hectare may be enough. Alternatively 3 to 5 t of organic manure per hectare, and 400 kg/ha of gypsum at peak flowering or pegging, which improves seed filling and oil content. Broadcast and incorporate during land preparation. The handbook does not state the weight of a bag.",
+  "pests": "Insect pests: aphids (which spread rosette disease), leaf miner, thrips and termites; storage pests include groundnut bruchid and red flour beetle. Diseases: groundnut rosette, early and late leaf spot, rust and aflatoxin. General control: resistant varieties (the Samnut series), sowing early and on time, rotation with cereals, intercropping with cereals such as millet, maize or sorghum, destroying volunteer plants and residues, timely harvest and proper drying and storage. Control of rosette depends on controlling aphids.",
+  "yield": "Pod yield of improved varieties in the handbook is about 2 to 3.5 t/ha; weeds can cut yield by about 30%, up to 60% under poor management.",
+  "safety_note": "Seed treatments and insecticides are poisonous. Confirm the product and dose with a local extension officer before use. Dry and store pods properly to avoid aflatoxin, which is toxic to people and animals.",
+  "source": {
+    "title": "Handbook on Improved Agronomic Practices of Groundnut Production in North East Nigeria",
+    "authors": "Ajeigbe, H.A., Vabi, M.B., Inuwa, A.H., AbdulAzeez, T. and Akinseye, F.M.",
+    "publisher": "ICRISAT, Feed the Future Nigeria Integrated Agriculture Activity",
+    "year": 2020,
+    "url": "https://oar.icrisat.org/11529/1/Groundnut%20Production%20Manual_printed%20version.pdf"
+  },
+  "source_pages": {
+    "planting_window": "pp. 3 (rainy season) and 17 (dry season)",
+    "harvest_window": "pp. 2 (variety maturity), 4-5 (harvesting), 6 (drying)",
+    "soil": "p. 1",
+    "season": "pp. 3 and 16-17",
+    "spacing_seed_rate": "pp. 3-4",
+    "fertilizer": "p. 4",
+    "pests": "pp. 8-11 (diseases), 13-15 (pests), 11-12 (aflatoxin and storage)",
+    "yield": "p. 2 (Table 1); p. 4 (weeds)"
+  },
+  "not_stated_in_source": [
+    "The handbook is written for North East Nigeria (Borno and Adamawa); it is not specific to Kano State",
+    "Which parts of Kano State fall in each zone",
+    "Seed rate in kg per hectare",
+    "Weight of a fertilizer bag"
+  ],
+  "verification": {"status": "drafted", "checked_by": null, "checked_on": null}
+}
