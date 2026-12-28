@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 
-GUIDE_DIR = Path(__file__).resolve().parents[2] / "data" / "guide"
+GUIDE_DIR = Path(__file__).resolve().parents[2] / "data" / "crops"
 
 
 def load_guide(folder=GUIDE_DIR):
