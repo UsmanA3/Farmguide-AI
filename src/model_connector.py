@@ -29,7 +29,8 @@ def ask_model(question, max_tokens=300):
         ],
         "temperature": 0.2,
         "max_tokens": max_tokens,
-        "stream": False
+        "stream": False,
+        "chat_template_kwargs": {"enable_thinking": False}
     }
 
     request = urllib.request.Request(
