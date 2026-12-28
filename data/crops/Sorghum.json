@@ -1,0 +1,62 @@
+{
+  "crop": "Sorghum",
+  "zones": [
+    "Sudan savanna",
+    "Northern Guinea savanna",
+    "Southern Guinea savanna",
+    "North-East Nigeria (handbook coverage)"
+  ],
+  "planting_window": [
+    {
+      "zone": "Southern Adamawa (handbook example)",
+      "window": "End of May, after rainfall has arrived and soil moisture is adequate"
+    },
+    {
+      "zone": "Northern Borno (handbook example)",
+      "window": "End of June to early July, after rainfall has arrived and soil moisture is adequate"
+    },
+    {
+      "zone": "Other locations",
+      "window": "Determine from local rainfall onset, variety maturity and extension advice; the handbook examples are not universal"
+    }
+  ],
+  "planting_rule": "Plant after rainfall has established and soil moisture is sufficient for germination. Select a variety whose maturity duration fits the local rainfall pattern and avoid placing flowering/seed set in a likely dry spell.",
+  "harvest_window": "Harvest when leaves turn yellow to brown, lower leaves are dry, grains are hard and panicles are well filled. A brownish-black grain attachment point indicates maturity. Harvest promptly because some varieties may shatter. Regional examples in the handbook: early Borno varieties may mature in October, medium varieties in November; early/medium Adamawa varieties by late November and late varieties in early December.",
+  "soil": "Best performance is on deep, fertile, well-drained loamy soils. Loam and clay-loam soils with good water-retention capacity are suitable. Sorghum grows on a range of soils but optimum performance requires adequate fertility and drainage. It is a warm-weather crop.",
+  "season": "Primarily rainy-season production in the North-East Nigeria handbook. Planting depends on rainfall onset, distribution, location and variety.",
+  "spacing_seed_rate": "Conventional tillage: plough/harrow and form ridges 75 cm apart. Sow at 75 cm between rows and 25–30 cm within rows; about 5 cm deep where moisture is sufficient. Sow 3–5 seeds per hill and thin about 2 weeks after sowing to 2 plants per stand. Confirm seed rate for the variety and system.",
+  "fertilizer": "Under good soil-moisture conditions, the handbook recommends 4 bags (200 kg)/ha NPK 15:15:15 at planting and 2 bags (100 kg)/ha urea before flowering. It also recommends incorporating 2–5 t/ha farmyard manure (FYM) during land preparation; 1 t/ha annually is described as beneficial. These are recommendations for the handbook's target context, not a substitute for soil testing or updated local advice.",
+  "pests": "Striga is an important parasitic weed; the handbook also discusses stem borers and other field pests. Striga management includes rotation with legumes such as groundnut and cowpea, hand-pulling before flowering and tolerant varieties. Storage pests include grain moth and grain weevil. Clean grain and airtight storage (e.g. PICS or modified triple bags) are recommended; dry grain to less than 12% moisture before storage.",
+  "yield": "No universal yield figure is stated in this record. Yield depends on variety, location, rainfall, soil fertility and management; use a variety-specific value only when its source table and page are checked.",
+  "safety_note": "This is a source-referenced draft, not expert-certified advice. Do not provide pesticide/herbicide mixing instructions or application rates from this record. Refer chemical decisions to a qualified extension officer and current registered product labels. Check fertilizer recommendations against local soil conditions and extension guidance.",
+  "source": {
+    "title": "Handbook on Improved Agronomic Practices for Sorghum Production in North East Nigeria",
+    "authors": "Ajeigbe, H.A., Angarawai, I.I., Akinseye, F., Inuwa, A.H., AbdulAzeez, T. and Vabi, M.B.",
+    "publisher": "ICRISAT and partners; Feed the Future Nigeria Integrated Agriculture Activity",
+    "year": 2020,
+    "url": "https://oar.icrisat.org/11531/1/Handbook%20on%20Sorghum%20production%20for%20NE%20printed%20version.pdf"
+  },
+  "source_pages": {
+    "zones": "Section 2.0, p. 2",
+    "planting_window": "Section 2.5, p. 4",
+    "planting_rule": "Sections 2.3 and 2.5, pp. 3–4",
+    "harvest_window": "Section 2.13, p. 6",
+    "soil": "Sections 2.2–2.3, pp. 2–3",
+    "season": "Section 2.5, p. 4",
+    "spacing_seed_rate": "Sections 2.8–2.9, pp. 4–5",
+    "fertilizer": "Sections 2.4 and 2.10–2.11, pp. 3 and 5",
+    "pests": "Sections 2.12 and 2.15, pp. 5–7",
+    "yield": "No universal yield value in the sections used"
+  },
+  "not_stated_in_source": [
+    "A single planting window for every Nigerian state; dates are regional Adamawa/Borno examples",
+    "A universal seed rate in kg/ha for every variety/system in the cited sections",
+    "A guaranteed yield for all locations and varieties",
+    "A soil pH range in the extracted sections used"
+  ],
+  "verification": {
+    "status": "drafted",
+    "checked_by": null,
+    "checked_on": null
+  }
+}
