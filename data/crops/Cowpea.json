@@ -1,0 +1,66 @@
+{
+  "crop": "Cowpea",
+  "zones": [
+    "Sahel",
+    "Sudan savanna",
+    "Northern Guinea savanna",
+    "Southern Guinea savanna"
+  ],
+  "planting_window": [
+    {
+      "zone": "Sahel zone",
+      "window": "Determinate early/medium varieties: 14–28 June; indeterminate medium varieties: 20–25 June"
+    },
+    {
+      "zone": "Sudan savanna",
+      "window": "Determinate early/medium varieties: 25 June–24 July; indeterminate medium/late varieties: 19–22 July"
+    },
+    {
+      "zone": "Northern Guinea savanna",
+      "window": "Determinate early/medium varieties: 25 July–8 August; indeterminate medium/late varieties: 28 July–3 August"
+    },
+    {
+      "zone": "Southern Guinea savanna",
+      "window": "Determinate early/medium varieties: 25–30 August; indeterminate medium/late varieties: 24–28 August"
+    }
+  ],
+  "planting_rule": "Choose planting date according to agro-ecological zone, rainfall establishment, variety maturity and growth habit. Photoperiod-sensitive varieties may need later planting as day length shortens. Early/medium erect photoperiod-insensitive varieties may be planted when sufficient rainfall or irrigation is available. Do not apply one date to all varieties.",
+  "harvest_window": "Harvest mature dry pods when sufficiently mature and dry for harvest and post-harvest handling. The source lists variety maturity classes including early (about 60–65 days), medium (about 70–75 days) and late (about 80–85 days) for selected varieties. Dry pods before threshing and store clean, adequately dried grain. Do not infer one universal harvest date.",
+  "soil": "For rainfed cowpea, select well-drained sandy-loam soil. Cowpea does not tolerate excessive wetness or waterlogging and should not be grown on poorly drained soil. It is adapted to dry savanna environments and tolerates drought. Important Northern Nigerian producing states listed include Adamawa, Bauchi, Benue, Borno, Gombe, Kaduna, Yobe, Niger, Katsina, Kebbi, Sokoto, Taraba and Zamfara.",
+  "season": "Rainfed production in Northern Nigeria is timed to rainfall distribution, agro-ecological zone, variety maturity and photoperiod response. Irrigated or residual-moisture production is possible where suitable water is available.",
+  "spacing_seed_rate": "Erect varieties: 50 cm between rows × 20 cm between plants, especially early/extra-early varieties (55–70 days). Semi-erect: 75 cm × 25–30 cm. Prostrate/creeping: 75 cm × 40 cm; the source seed-rate table also gives 75 × 50 cm for a prostrate sole/intercrop arrangement. Sow 3 seeds/hill and thin to 2 plants/stand at 2 weeks after planting. Seed requirement about 15–30 kg/ha depending on variety, seed size and cropping system; source table: 30 kg/ha erect sole crop, 20 kg/ha semi-erect sole crop, 25 kg/ha semi-erect intercrop, 15 kg/ha prostrate sole/intercrop. Sow about 2.5–5 cm deep.",
+  "fertilizer": "Cowpea fixes atmospheric nitrogen through root nodules and generally does not require high nitrogen fertilizer. The IITA guide describes a starter dose of about 15 kg N/ha supplied as 2 bags of NPK 15:15:15 at planting in low-nitrogen soils. It also recommends about 30 kg P2O5/ha supplied as 4 bags of single superphosphate (SUPA), applied during land preparation or just before sowing with placement in the root zone. Soil testing is the best way to determine nutrient needs. Confirm bag size and formulation before farm-level use.",
+  "pests": "Important constraints include Striga gesnerioides and Alectra vogelii; diseases including anthracnose, Sclerotium stem/root/crown rot, damping-off, Cercospora and Septoria leaf spots, Fusarium wilt, bacterial blight, scab and virus diseases; and insect pests at pre-flowering, flowering, post-flowering and storage stages. Select resistant/tolerant varieties where available and use integrated management. Chemical rates and mixing instructions are not reproduced here.",
+  "yield": "Variety-table yield figures: SAMPEA 14 about 2.6 t/ha; SAMPEA 15 about 2.6 t/ha; FUAMPEA 1 about 1.9 t/ha; FUAMPEA 2 about 2.0 t/ha; SAMPEA 11 about 2.0 t/ha; SAMPEA 16 about 2.5 t/ha; SAMPEA 17 about 2.5 t/ha; SAMPEA 18 about 2.3 t/ha; SAMPEA 19 about 2.4 t/ha. These are variety-table figures, not guaranteed farm yields.",
+  "safety_note": "This is a source-referenced draft, not expert-certified advice. Do not provide pesticide/herbicide mixing instructions or application rates from this record. Refer chemical decisions to a qualified extension officer and current registered product labels. Check fertilizer recommendations against local soil conditions and extension guidance.",
+  "source": {
+    "title": "Guide to Cowpea Production in Northern Nigeria",
+    "authors": "Omoigui, L.O., Kamara, A.Y., Kamai, N., Ekeleme, F. and Aliyu, K.T.",
+    "publisher": "International Institute of Tropical Agriculture (IITA); Feed the Future Nigeria Integrated Agriculture Activity",
+    "year": 2020,
+    "url": "https://biblio.iita.org/documents/U20BkOmoiguiCowpeaNothomNodev.pdf-c0c4714c7c29354d2ee191210918d6c2.pdf"
+  },
+  "source_pages": {
+    "zones": "Introduction, printed pp. 1–2",
+    "planting_window": "Table 1, printed p. 7",
+    "planting_rule": "Planting date section, printed pp. 6–7",
+    "harvest_window": "Section 12, printed p. 43; postharvest section, pp. 44–47",
+    "soil": "Site selection, printed p. 3; Introduction, pp. 1–2",
+    "season": "Planting date section and Table 1, printed pp. 6–7",
+    "spacing_seed_rate": "Sowing and spacing, printed pp. 12–13; Table 4, p. 13",
+    "fertilizer": "Section 7 and Table 5, printed p. 15",
+    "pests": "Sections 8–11, printed pp. 16–42",
+    "yield": "Table 3, printed pp. 10–11"
+  },
+  "not_stated_in_source": [
+    "A single planting date for all varieties and locations",
+    "A single spacing/seed rate for every growth habit and cropping system",
+    "Guaranteed yield for an individual farm",
+    "A fertilizer prescription independent of soil test and field conditions"
+  ],
+  "verification": {
+    "status": "drafted",
+    "checked_by": null,
+    "checked_on": null
+  }
+}

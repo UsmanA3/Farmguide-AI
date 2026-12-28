@@ -1,0 +1,58 @@
+{
+  "crop": "Pearl millet",
+  "zones": [
+    "Sahel",
+    "Sudan savanna",
+    "Northern Guinea savanna",
+    "North-East Nigeria (handbook coverage)"
+  ],
+  "planting_window": [
+    {
+      "zone": "North-East Nigeria",
+      "window": "Plant when rains are established and soil is moist enough for germination; handbook discourages dry planting because early rains may be unreliable"
+    },
+    {
+      "zone": "Location-specific",
+      "window": "Use local rainfall onset and variety characteristics; handbook lists varieties adapted to Sahel, Sudan and Northern Guinea savanna"
+    }
+  ],
+  "planting_rule": "Plant as soon as rains are established and soil moisture is sufficient for germination. Avoid dry planting when early rainfall is unpredictable. Plant on flatbeds or ridges and select varieties suited to local agro-ecology and rainfall duration.",
+  "harvest_window": "Harvest when leaves turn yellow to brown, lower leaves dry, grains are hard and panicles are well filled. A brownish-black grain attachment point indicates maturity. Harvest promptly. Handbook examples: early-planted millet in Sudan savanna may be harvested in August, late-planted millet in September, and millet in the Sahel zone of North-East Nigeria in September.",
+  "soil": "Pearl millet is adapted to semi-arid conditions and is relatively tolerant of drought, salinity, acidity and high temperatures. It performs best on light, well-drained loamy soils and tolerates poorer soils better than maize, rice and sorghum. It performs poorly on clay soils subject to waterlogging. Handbook describes common production in areas receiving about 250–700 mm rainfall, while noting a wider range; distribution during the season matters.",
+  "season": "Mainly rainy-season production in North-East Nigeria. The handbook notes day-length-neutral varieties may enable post-cold dry-season production in suitable conditions, but its main production guidance concerns rainy-season cropping.",
+  "spacing_seed_rate": "Plant on flatbeds or ridges. Recommended spacing: 75 cm between rows and 50 cm within rows. Under very low fertility/dry conditions, wider arrangements such as 75 × 100 cm or 50 × 100 cm are described. Sow 5–8 good seeds per hill and thin to 2 plants per stand after a good rain. Confirm against variety and field conditions.",
+  "fertilizer": "For the Sahelian part of Adamawa and Borno, handbook recommends 80 kg N and 30 kg each of P2O5 and K2O per hectare. For Sudan and Northern Guinea savanna, it recommends 60 kg N and 30 kg each of P and K per hectare. It describes 150–200 kg/ha NPK 15:15:15 at planting or 2 weeks after planting, followed by 50–100 kg/ha urea 4–6 weeks after planting. Organic manure options include 3–6 t/ha FYM/compost before ridging, with other material-specific rates. These are zone-specific source recommendations; soil testing and local extension confirmation are advised.",
+  "pests": "Striga is a major parasitic weed in drier, less fertile areas. Other pests include stem borers, head miners, midges, bristle beetles and bugs. Downy mildew is an important disease; birds can also damage crops. The handbook discusses early planting, crop-residue management and bird scaring. Chemical controls are not reproduced here; consult a qualified extension officer and current label.",
+  "yield": "Variety-table yield potentials: SOSAT-C88 about 3.0–3.5 t/ha; 9702 about 2.0–2.5 t/ha; SUPER SOSAT about 3.5–4.0 t/ha; JIRANI about 2.5–3.0 t/ha. These are variety-specific potentials, not guaranteed farm yields.",
+  "safety_note": "This is a source-referenced draft, not expert-certified advice. Do not provide pesticide/herbicide mixing instructions or application rates from this record. Refer chemical decisions to a qualified extension officer and current registered product labels. Check fertilizer recommendations against local soil conditions and extension guidance.",
+  "source": {
+    "title": "Hand Book on Improved Pearl Millet Production Practices in North Eastern Nigeria",
+    "authors": "Ajeigbe, H.A., Angarawai, I.I., Inuwa, A.H., Akinseye, F.M. and AbdulAzeez, T.",
+    "publisher": "ICRISAT, Lake Chad Research Institute and partners",
+    "year": 2020,
+    "url": "https://oar.icrisat.org/11530/"
+  },
+  "source_pages": {
+    "zones": "Introduction and production context, pp. 1–2",
+    "planting_window": "Section 3.3, p. 4",
+    "planting_rule": "Sections 3.1–3.3, pp. 3–4",
+    "harvest_window": "Section 3.8, p. 7",
+    "soil": "Introduction and section 3.1.1, pp. 1 and 3",
+    "season": "Introduction, p. 1",
+    "spacing_seed_rate": "Section 3.3, p. 4",
+    "fertilizer": "Section 3.5, p. 5",
+    "pests": "Sections 3.6–3.7, pp. 6–7",
+    "yield": "Table 1, p. 3"
+  },
+  "not_stated_in_source": [
+    "A universal calendar date for every Nigerian state/LGA",
+    "A universal seed rate in kg/ha for all varieties and cropping systems in the sections summarized",
+    "Guaranteed farm yield; variety yield potential is not guaranteed",
+    "One fertilizer recommendation suitable for all agro-ecological zones"
+  ],
+  "verification": {
+    "status": "drafted",
+    "checked_by": null,
+    "checked_on": null
+  }
+}
