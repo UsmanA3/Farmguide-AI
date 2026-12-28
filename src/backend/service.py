@@ -80,7 +80,34 @@ def _facts_text(crop: str, facts: dict) -> str:
 
 
 def _source(entry: dict) -> str:
-    parts = [entry.get("source"), entry.get("source_page"), entry.get("source_url")]
+    source = entry.get("source")
+    if isinstance(source, dict):
+        source_parts = [
+            source.get("title"),
+            source.get("authors"),
+            source.get("publisher"),
+            str(source["year"]) if source.get("year") is not None else None,
+        ]
+        source_text = ", ".join(str(part) for part in source_parts if part)
+    else:
+        source_text = str(source) if source else ""
+
+    page = entry.get("source_page")
+    if not page:
+        source_pages = entry.get("source_pages")
+        if isinstance(source_pages, dict):
+            page = "; ".join(
+                f"{field}: {value}" for field, value in source_pages.items()
+                if value
+            )
+        elif isinstance(source_pages, str):
+            page = source_pages
+
+    url = entry.get("source_url")
+    if not url and isinstance(source, dict):
+        url = source.get("url")
+
+    parts = [source_text, str(page) if page else "", str(url) if url else ""]
     return " | ".join(part for part in parts if part)
 
 
