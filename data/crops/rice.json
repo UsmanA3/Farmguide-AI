@@ -1,0 +1,41 @@
+{
+  "crop": "Rice",
+  "zones": ["Sahel, Sudan and Northern Guinea savanna (upland)", "Southern Guinea savanna", "Forest and shallow swamp", "Lowland (shallow swamp, irrigated, inland valley)"],
+  "planting_window": [
+    {"zone": "Savannah (all savannah zones)", "window": "Mid-May to mid-June, depending on when the rains are established"},
+    {"zone": "Forest area", "window": "Mid-March to mid-April, after 2 to 3 good rains"}
+  ],
+  "planting_rule": "Timing of sowing should be guided by the time the rains are established. Sowing in rows makes manual weeding easier.",
+  "harvest_window": "Ready when the grains are hard and turning yellow or brown, about 30 to 45 days after flowering. Harvest when 80 to 85% of the grains have turned straw colour, usually 4 to 5 weeks after at least 50% flowering. Drain the field 10 to 15 days before harvest. Dry paddy to 12 to 14% moisture before storage. Improved varieties in the guide mature in about 100 to 130 days.",
+  "soil": "Grows on sandy loams to heavy clays; heavy soils with 40 to 60% clay, slightly acidic to neutral (pH 5.5 to 7.0) and with good drainage and water retention suit it best. Needs 1,200 to 1,600 mm of evenly distributed annual rainfall; water is the most limiting factor and the crop is most sensitive to water stress at the reproductive stage.",
+  "season": "Rainy season in the savannah (planted mid-May to mid-June); rainfed lowland rice is the most common system. Irrigated rice is also covered in the source.",
+  "spacing_seed_rate": "Direct seeding with seed of more than 80% germination: 50 to 60 kg/ha by dibbling, 80 kg/ha by drilling, 80 to 100 kg/ha by broadcasting. Plant 2 to 4 cm deep, no deeper than 5 cm. Dibble 5 to 6 seeds per hole at 25 cm between rows and 20 cm within rows, thin to 3 to 4 seedlings 2 to 3 weeks after sowing (the bulletin also gives 25 x 25 cm for 160,000 stands/ha). Drill rows 15 to 20 cm apart. Transplanting: move nursery seedlings after 21 days, 2 to 3 per hill, 20 cm between rows and 15 to 20 cm between plants.",
+  "fertilizer": "Apply on the basis of a soil test where possible. Recommended N, P and K per hectare: 70-50-40 for upland rice (Sahel and Northern Guinea savanna), 60-30-30 for Southern Guinea savanna, 80-30-30 for forest and shallow swamp. Upland rice in Sahel, Sudan and Northern Guinea: apply half the N and all the P and K in furrows between rows 2 to 3 weeks after planting, and broadcast the remaining N at 6 weeks after planting. Lowland rice: half the N and all P and K at planting, the rest 6 to 10 weeks after planting or at panicle initiation. Nitrogen can also be split 40% at planting, 30% at 4 weeks and 30% at 7 weeks. Bury the fertilizer and apply after sufficient rain.",
+  "pests": "Insect pests: termites, armyworm, stem borer, rice bugs and African rice gall midge, plus rodents and birds. Diseases: bacterial leaf blight, bacterial leaf streak, rice blast and brown leaf spot. Striga is an increasing problem on continuously cropped, poor soils. General control: resistant varieties, clean or healthy seed, split nitrogen, timely planting and weeding, crop rotation (soybean and groundnut for Striga), crop sanitation and scaring birds.",
+  "yield": "Farmers' yields are 1,000 to 1,500 kg/ha for upland rice and 1,200 to 3,000 kg/ha for swamp rice. With improved practices, 2,500 to 3,000 kg/ha (upland) and 5,000 to 6,000 kg/ha (swamp or lowland) are possible.",
+  "safety_note": "Pesticides, herbicides and seed dressings can harm people and animals. Confirm the product and dose with a local extension officer before use.",
+  "source": {
+    "title": "Rice Production, Processing, Utilization and Marketing in Nigeria (Extension Bulletin No. 230)",
+    "authors": "Daudu, C.K., Yakubu, A.A., Sambo, I.J., Okworie, E., Adeosun, J.O. and Onyibe, J.E.",
+    "publisher": "NAERLS, Ahmadu Bello University, Zaria",
+    "year": 2014,
+    "url": "https://naerls.gov.ng/wp-content/uploads/2022/11/Rice-Production-Processing-Utilization-and-Marketing-in-Nigeria.pdf"
+  },
+  "source_pages": {
+    "planting_window": "Section 2.4, Sowing date",
+    "harvest_window": "Harvesting section; Table 1 (days to maturity); Section 2.6 (draining); Drying section",
+    "soil": "Section 2.0 (Choice of land); Section 2.6 (Water management)",
+    "season": "Section 1.0 and Section 2.4",
+    "spacing_seed_rate": "Section 2.4, Planting, Direct seeding, Transplanting and Plant population",
+    "fertilizer": "Section 2.5, Nutrient management and fertilizer application",
+    "pests": "Section 2.7 (Striga) and Section 2.8 (Pests and diseases control)",
+    "yield": "Yield section"
+  },
+  "not_stated_in_source": [
+    "Which parts of Kano State fall in each zone",
+    "The bulletin is national, not specific to Kano; savannah planting dates are not split into Sudan and Guinea",
+    "Page numbers: the copy read had two printed pages per page break, so section names are used instead of page numbers",
+    "The bulletin gives both 25 x 20 cm and 25 x 25 cm for dibbled rice; both are recorded"
+  ],
+  "verification": {"status": "drafted", "checked_by": null, "checked_on": null}
+}
