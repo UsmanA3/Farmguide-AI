@@ -1,4 +1,5 @@
 ﻿import io
+import json
 import unittest
 import urllib.error
 from unittest.mock import patch, MagicMock
@@ -32,6 +33,21 @@ class TestModelConnector(unittest.TestCase):
         answer = ask_model("What is maize?")
 
         self.assertEqual(answer, "Maize is a cereal crop.")
+
+    @patch("src.model_connector.urllib.request.urlopen")
+    def test_custom_system_prompt_is_sent(self, mock_urlopen):
+        mock_response = MagicMock()
+        mock_response.read.return_value = (
+            b'{"choices":[{"message":{"content":"Hello there."}}]}'
+        )
+        mock_urlopen.return_value.__enter__.return_value = mock_response
+
+        answer = ask_model("Hello", system_prompt="You are a friendly assistant.")
+
+        self.assertEqual(answer, "Hello there.")
+        request = mock_urlopen.call_args[0][0]
+        payload = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(payload["messages"][0]["content"], "You are a friendly assistant.")
 
     @patch("src.model_connector.urllib.request.urlopen")
     def test_invalid_json_response(self, mock_urlopen):

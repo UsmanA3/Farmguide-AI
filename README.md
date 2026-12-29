@@ -10,6 +10,8 @@ The project uses an open-source language model to assist users with agricultural
 
 The application is being developed using Python and Gradio, with MiniCPM5-2B as the selected language model.
 
+The current application is scoped to Kano State and the six crops covered by the local crop guide: Maize, Rice, Sorghum, Millet, Cowpea, and Groundnut.
+
 2. Project Objectives
 
 The main objectives of Farmguide-AI are to:
@@ -36,7 +38,7 @@ Provides crop-related guidance and fertilizer recommendations based on available
 
 Provides information about suitable planting and harvesting periods based on available agricultural data.
 
-Note: Recommendations and answers should be based on available agricultural information. The application should communicate when information is unavailable rather than inventing unsupported recommendations.
+Note: When the local crop guide has matching information, answers are based on it and include the source. For general conversation and questions outside the guide, the application replies using the language model. It should not invent specific fertilizer doses, pesticide mixing instructions, or planting dates for a particular location; users should verify important recommendations with a local agricultural extension officer.
 
 4. Technology Stack
 
@@ -216,11 +218,17 @@ Open another terminal window in the project directory and activate the virtual e
 
 Run:
 
-python -m src.gradio_app
+python app.py
+
+This starts the tabbed interface with the Ask, Crop & Fertilizer, and Planting Calendar tabs (scoped to Kano State).
 
 Open the application in your browser:
 
-http://127.0.0.1:7861
+http://127.0.0.1:7860
+
+To use port 7861 instead, set GRADIO_SERVER_PORT=7861 before running python app.py.
+
+Note: "python -m src.gradio_app" starts an older chat-only interface without the tabs.
 
 For additional implementation and testing details, see "docs/AI_ML_INTEGRATION.md".
 

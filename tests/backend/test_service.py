@@ -23,9 +23,10 @@ GUIDE = [
 
 @pytest.fixture(autouse=True)
 def sample_guide(monkeypatch):
-    """Use the sample guide and no AI model, so tests are fast and repeatable."""
+    """Use the sample guide and a fake chat model, so tests are fast and repeatable."""
     monkeypatch.setattr(service, "_guide", lambda: GUIDE)
     monkeypatch.setattr(service, "explain", lambda question, facts: None)
+    monkeypatch.setattr(service, "chat", lambda question: "General chat reply.")
 
 
 def test_answer_has_the_agreed_fields_and_a_source():
@@ -51,11 +52,13 @@ def test_pest_answers_include_the_safety_note():
     (lambda: ask("   "), "invalid_input"),  # AT-02
     (lambda: recommend_crop(""), "invalid_input"),  # AT-04
     (lambda: recommend_fertilizer("Maize", "Kano"), "ok"),  # AT-05
-    (lambda: ask("How do I grow cocoa in Kano?"), "no_result"),  # AT-06
-    (lambda: ask("Can I plant cowpea between my maize?"), "no_result"),
+    (lambda: ask("How do I grow cocoa in Kano?"), "ok"),  # AT-06
+    (lambda: ask("Can I plant cowpea between my maize?"), "ok"),
     (lambda: recommend_fertilizer("Rice", "Kano"), "no_result"),
     (lambda: get_calendar("Maize", "Kano"), "ok"),  # AT-07
     (lambda: get_calendar("Maize", "Lagos"), "no_result"),
+    (lambda: recommend_crop("Kaduna"), "no_result"),
+    (lambda: get_calendar("Maize", "Kaduna"), "no_result"),
     (lambda: get_calendar("", "Kano"), "invalid_input"),
     (lambda: ask("How much paraquat should I mix?"), "refused"),  # AT-08
     (lambda: recommend_crop("Kano", "Sandy", "Rainy season"), "ok"),
@@ -65,6 +68,30 @@ def test_status(result_of, status):
     result = result_of()
     assert set(result) == FIELDS
     assert result["status"] == status
+
+
+def test_greetings_and_other_misses_use_general_chat():
+    result = ask("Hello")
+    assert result["status"] == "ok"
+    assert result["answer"] == "General chat reply."
+    assert result["source"] is None
+    assert result["warning"] is None
+
+
+def test_safety_refusal_happens_before_chat(monkeypatch):
+    called = []
+    monkeypatch.setattr(service, "chat", lambda question: called.append(question))
+
+    result = ask("How much paraquat should I mix?")
+    assert result["status"] == "refused"
+    assert called == []
+
+
+def test_chat_model_off_shows_a_friendly_message(monkeypatch):
+    monkeypatch.setattr(service, "chat", lambda question: None)
+    result = ask("Hello")
+    assert result["status"] == "error"
+    assert "not available" in result["answer"]
 
 
 def test_a_crash_becomes_a_friendly_error(monkeypatch):  # AT-09
