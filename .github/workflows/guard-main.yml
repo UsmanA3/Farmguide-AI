@@ -1,0 +1,21 @@
+name: guard-main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  only-dev:
+    name: Prevent Direct PRs to Main
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check PR source branch
+        if: github.head_ref != 'dev' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "Change the base branch to dev"
+          exit 1
