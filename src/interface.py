@@ -4,16 +4,9 @@ import gradio as gr
 
 from src import services
 
-NIGERIAN_STATES = [
-    "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue",
-    "Borno", "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu",
-    "FCT Abuja", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina",
-    "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo",
-    "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara",
-]
+STATE = "Kano"
 CROPS = [
-    "Maize", "Rice", "Sorghum", "Millet", "Cassava", "Yam", "Cowpea",
-    "Groundnut", "Soybean", "Tomato", "Pepper", "Onion", "Cocoa", "Oil palm",
+    "Maize", "Rice", "Sorghum", "Millet", "Cowpea", "Groundnut",
 ]
 SOILS = ["Sandy", "Loamy", "Clay", "Not sure"]
 
@@ -55,7 +48,7 @@ def planting_calendar(state, crop):
 
 def build_interface():
     with gr.Blocks(title="Farmguide-AI") as demo:
-        gr.Markdown("# Farmguide-AI\nFarming guidance for Nigerian farmers.")
+        gr.Markdown("# Farmguide-AI\nFarming guidance for Kano State farmers.")
         gr.Markdown(f"*{DISCLAIMER}*")
 
         with gr.Tab("Ask"):
@@ -68,7 +61,7 @@ def build_interface():
             )
 
         with gr.Tab("Crop & Fertilizer"):
-            state = gr.Dropdown(NIGERIAN_STATES, label="State")
+            state = gr.Dropdown([STATE], value=STATE, label="State", interactive=False)
             crop = gr.Dropdown(CROPS, label="Crop (optional)")
             soil = gr.Radio(SOILS, value="Not sure", label="Soil type")
             btn = gr.Button("Get advice", variant="primary")
@@ -76,7 +69,7 @@ def build_interface():
             btn.click(crop_fertilizer, [state, crop, soil], out)
 
         with gr.Tab("Planting Calendar"):
-            p_state = gr.Dropdown(NIGERIAN_STATES, label="State")
+            p_state = gr.Dropdown([STATE], value=STATE, label="State", interactive=False)
             p_crop = gr.Dropdown(CROPS, label="Crop")
             p_btn = gr.Button("Show schedule", variant="primary")
             p_out = gr.Markdown()

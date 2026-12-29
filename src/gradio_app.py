@@ -22,7 +22,7 @@ demo = gr.ChatInterface(
     fn=respond,
     title="Farmguide-AI",
     description=(
-        "Your agricultural assistant for Nigeria. "
+        "Your agricultural assistant for Kano State, Nigeria. "
         "Ask questions about crops and farming. "
         "Always verify important agricultural recommendations "
         "with trusted agricultural sources or an extension officer."

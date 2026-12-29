@@ -11,6 +11,7 @@ from src.backend.data_loader import load_guide
 def no_model(monkeypatch):
     """The AI model isn't available in automated tests."""
     monkeypatch.setattr(service, "explain", lambda question, facts: None)
+    monkeypatch.setattr(service, "chat", lambda question: "General chat reply.")
 
 
 def test_every_guide_entry_is_valid():
@@ -34,9 +35,10 @@ def test_ask_runs_the_safety_check_before_searching():
     assert "armyworm" not in result["answer"].lower()
 
 
-def test_ask_does_not_guess_about_unsupported_crops():
+def test_ask_falls_back_to_chat_for_unsupported_crops():
     result = ask("How do I grow cocoa in Kano?")
-    assert result["status"] == "no_result"
+    assert result["status"] == "ok"
+    assert result["answer"] == "General chat reply."
     assert result["source"] is None
 
 

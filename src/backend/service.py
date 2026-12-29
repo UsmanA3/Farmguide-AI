@@ -1,16 +1,12 @@
 import logging
 from functools import wraps
 
-from .explainer import explain
-from .retriever import find_crops, find_missing_crops, get_facts, search
+from .explainer import chat, explain
+from .retriever import find_crops, get_facts, search
 from .safety import check_safety
 from .schemas import BackendResult
 
 # Messages from the product document, sections 5.1 to 5.3.
-NO_ANSWER = (
-    "We could not find sufficient information to answer this question reliably. "
-    "Please try rephrasing your question or provide more details."
-)
 NO_RECOMMENDATION = (
     "We cannot provide a reliable recommendation with the information supplied. "
     "Please check your inputs or provide additional farming details."
@@ -20,18 +16,18 @@ NO_CALENDAR = (
     "Please try another location or consult a local agricultural extension officer."
 )
 ERROR = "Something went wrong while processing your request. Please try again."
+MODEL_UNAVAILABLE = (
+    "The AI assistant is not available right now. Please try again later, "
+    "or consult a local agricultural extension officer."
+)
 
 COVERAGE = (
-    "This is general guidance for northern Nigeria. "
+    "This is general guidance for Kano State. "
     "Please confirm it with a local extension officer."
 )
 
-# The sources are about northern Nigeria, so other states get "no result".
-COVERED_STATES = {
-    "Adamawa", "Bauchi", "Benue", "Borno", "FCT Abuja", "Gombe", "Jigawa",
-    "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara", "Nasarawa", "Niger",
-    "Plateau", "Sokoto", "Taraba", "Yobe", "Zamfara",
-}
+# The app is scoped to Kano State only.
+COVERED_STATES = {"Kano"}
 
 LABELS = {
     "planting_window": "When to plant",
@@ -128,9 +124,17 @@ def _answer_from(results: list[dict], question: str = "", notes=()) -> BackendRe
     return _reply("ok", text, " ".join(warnings), source or None)
 
 
+def _chat_fallback(question: str) -> BackendResult:
+    """Answer general conversation and guide misses with the AI model."""
+    reply = chat(question)
+    if not reply:
+        return _reply("error", MODEL_UNAVAILABLE)
+    return _reply("ok", reply)
+
+
 @_handle_errors
 def ask(question: str) -> BackendResult:
-    """Ask tab: answer a farming question from the guide."""
+    """Ask tab: answer from the guide, or chat with the model when not covered."""
     question = (question or "").strip()
     if not question:
         return _reply("invalid_input", "Please type a farming question.")
@@ -139,15 +143,9 @@ def ask(question: str) -> BackendResult:
     if refusal:
         return _reply("refused", refusal)
 
-    guide = _guide()
-    missing = find_missing_crops(question, guide)
-    if missing:
-        names = " or ".join(missing)
-        return _reply("no_result", f"Our guide has no information on {names} yet. {NO_ANSWER}")
-
-    results = search(question, guide)
+    results = search(question, _guide())
     if not results:
-        return _reply("no_result", NO_ANSWER)
+        return _chat_fallback(question)
     return _answer_from(results, question)
 
 

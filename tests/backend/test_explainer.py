@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from src.backend.explainer import explain
+from src.backend.explainer import chat, explain
 
 
 def use_model(monkeypatch, ask_model):
@@ -36,3 +36,46 @@ def test_model_being_off_is_not_a_crash(monkeypatch):
 
     use_model(monkeypatch, offline)
     assert explain("question", "facts") is None
+
+
+def test_chat_uses_the_farmguide_persona(monkeypatch):
+    calls = []
+
+    def fake_chat_model(question, max_tokens=300, system_prompt=None):
+        calls.append((question, max_tokens, system_prompt))
+        return "Hello! Welcome to Farmguide-AI."
+
+    fake = SimpleNamespace(ask_model=fake_chat_model, CHAT_SYSTEM_PROMPT="Farmguide-AI persona")
+    monkeypatch.setitem(sys.modules, "src.model_connector", fake)
+
+    assert chat("Hello") == "Hello! Welcome to Farmguide-AI."
+    question, max_tokens, system_prompt = calls[0]
+    assert question == "Hello"
+    assert max_tokens == 400
+    assert "Farmguide-AI" in system_prompt
+
+
+@pytest.mark.parametrize("reply, expected", [
+    ("<think>Hi</think>Hello there.", "Hello there."),
+    ("<think>Unfinished thought", None),
+    ("Mix 50 ml of insecticide with water.", None),
+])
+def test_chat_cleans_or_drops_unusable_replies(monkeypatch, reply, expected):
+    fake = SimpleNamespace(
+        ask_model=lambda question, **kwargs: reply,
+        CHAT_SYSTEM_PROMPT="Farmguide-AI persona",
+    )
+    monkeypatch.setitem(sys.modules, "src.model_connector", fake)
+    assert chat("Hello") == expected
+
+
+def test_chat_model_being_off_is_not_a_crash(monkeypatch):
+    def offline(question, **kwargs):
+        raise RuntimeError("Could not connect")
+
+    fake = SimpleNamespace(
+        ask_model=offline,
+        CHAT_SYSTEM_PROMPT="Farmguide-AI persona",
+    )
+    monkeypatch.setitem(sys.modules, "src.model_connector", fake)
+    assert chat("Hello") is None

@@ -7,7 +7,7 @@ API_URL = "http://127.0.0.1:8080/v1/chat/completions"
 
 SYSTEM_PROMPT = """
 You are Farmguide-AI, an agricultural assistant designed
-to help farmers in Nigeria.
+to help farmers in Kano State, Nigeria.
 
 Use simple English.
 Give clear and practical agricultural explanations.
@@ -17,14 +17,28 @@ If important information is missing, ask questions.
 If you are uncertain, say so clearly.
 """
 
+CHAT_SYSTEM_PROMPT = """
+You are Farmguide-AI, a friendly agricultural assistant for farmers in Kano State, Nigeria.
+The application has three sections: Ask, Crop & Fertilizer, and Planting Calendar.
 
-def ask_model(question, max_tokens=300):
+Reply naturally and in simple English, including to greetings, general
+conversation, and questions that are not about a crop in the local guide.
+Keep answers short and practical.
+If you are unsure, say so clearly.
+Do not invent specific fertilizer doses, pesticide mixing instructions,
+crop varieties, or planting dates for a particular location; advise
+confirming those with a local agricultural extension officer or a
+verified guide.
+"""
+
+
+def ask_model(question, max_tokens=300, system_prompt=None):
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Please enter a question.")
 
     payload = {
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt or SYSTEM_PROMPT},
             {"role": "user", "content": question}
         ],
         "temperature": 0.2,
@@ -110,7 +124,7 @@ if __name__ == "__main__":
 
     try:
         answer = ask_model(question)
-        print("MiniCPM5-2B Response:\n")
+        print("Farmguide-AI Response:\n")
         print(answer)
     except (RuntimeError, ValueError) as error:
         print(f"Error: {error}")
